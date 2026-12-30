@@ -1,0 +1,61 @@
+name: Missing Company (Tier 1 Request)
+description: Request a new Indian brand with verified Grievance/Nodal Officer contacts for EscalateIN's curated Tier 1 Ladder.
+title: "[Company]: "
+labels: ["directory", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping expand EscalateIN's Indian escalation directory! Please link to the company's **official** Grievance/Nodal policy page so entries can be verified.
+
+  - type: input
+    id: brand-name
+    attributes:
+      label: Brand Name
+      placeholder: e.g., Urban Company, MakeMyTrip, ICICI Bank
+    validations:
+      required: true
+
+  - type: input
+    id: legal-name
+    attributes:
+      label: Legal Entity Name
+      description: Often printed at the bottom of GST tax invoices or Terms of Service.
+      placeholder: e.g., UrbanClap Technologies India Pvt. Ltd.
+    validations:
+      required: true
+
+  - type: input
+    id: official-url
+    attributes:
+      label: Official Grievance / Nodal Policy URL
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Electronics/Laptop
+        - E-Commerce
+        - Airline
+        - Telecom
+        - Quick-Commerce & Food
+        - Fintech & Banking
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: officer-emails
+    attributes:
+      label: Optional L1 / L2 / L3 Officer Emails
+      description: Share any publicly listed Support (L1), Grievance Officer (L2), or Nodal/Appellate Officer (L3) emails you found on the official page.
+      placeholder: |
+        L1 (Support):
+        L2 (Grievance Officer):
+        L3 (Nodal / Appellate Officer):
+    validations:
+      required: false

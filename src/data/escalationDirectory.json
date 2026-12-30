@@ -1,0 +1,597 @@
+[
+  {
+    "id": "asus",
+    "brand": "ASUS",
+    "category": "Electronics/Laptop",
+    "domains": ["asus.com", "rog.asus.com"],
+    "level1": {
+      "email": "rc_india@asus.com",
+      "phone": "1800-209-0365",
+      "portalUrl": "https://www.asus.com/in/support/"
+    },
+    "level2": {
+      "email": "india_grievance@asus.com",
+      "portalUrl": "https://www.asus.com/in/support/callus",
+      "sla": "48–72 hrs",
+      "notes": "Quote your RMA / Job Sheet number and service centre city."
+    },
+    "level3": {
+      "email": "ceo_feedback@asus.com",
+      "portalUrl": "https://www.asus.com/in/support/callus",
+      "notes": "CEO / Executive Escalation Desk for unresolved warranty/DOA disputes."
+    },
+    "officialGrievanceUrl": "https://www.asus.com/in/support/",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "hp",
+    "brand": "HP",
+    "category": "Electronics/Laptop",
+    "domains": ["hp.com", "support.hp.com"],
+    "level1": {
+      "email": "in.contact@hp.com",
+      "phone": "1800-258-7170",
+      "portalUrl": "https://support.hp.com/in-en"
+    },
+    "level2": {
+      "email": "grievance.officer@hp.com",
+      "portalUrl": "https://support.hp.com/in-en/contact",
+      "sla": "3–5 working days",
+      "notes": "Include HP Case ID and product serial number."
+    },
+    "level3": {
+      "email": "escalations.india@hp.com",
+      "portalUrl": "https://www.hp.com/in-en/contact-hp/contact.html",
+      "notes": "India Escalation & Appellate Customer Relations."
+    },
+    "officialGrievanceUrl": "https://www.hp.com/in-en/contact-hp/contact.html",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "dell",
+    "brand": "Dell",
+    "category": "Electronics/Laptop",
+    "domains": ["dell.com", "dell.co.in"],
+    "level1": {
+      "email": "dell_india_support@dell.com",
+      "phone": "1800-425-4026",
+      "portalUrl": "https://www.dell.com/support/home/en-in"
+    },
+    "level2": {
+      "email": "india_grievance_officer@dell.com",
+      "portalUrl": "https://www.dell.com/support/incidents-online/en-in/contactus",
+      "sla": "48 hrs – 5 days",
+      "notes": "Include Service Tag and prior Service Request (SR) ID."
+    },
+    "level3": {
+      "email": "india_escalations@dell.com",
+      "portalUrl": "https://www.dell.com/en-in/lp/contact-us",
+      "notes": "Dell India Executive Escalation Desk."
+    },
+    "officialGrievanceUrl": "https://www.dell.com/en-in/lp/contact-us",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "lenovo",
+    "brand": "Lenovo",
+    "category": "Electronics/Laptop",
+    "domains": ["lenovo.com", "pcsupport.lenovo.com"],
+    "level1": {
+      "email": "consumerin@lenovo.com",
+      "phone": "1800-419-7555",
+      "portalUrl": "https://pcsupport.lenovo.com/in/en"
+    },
+    "level2": {
+      "email": "grievancein@lenovo.com",
+      "portalUrl": "https://www.lenovo.com/in/en/contact/",
+      "sla": "3–5 working days",
+      "notes": "Mention machine serial number and Work Order / Ticket ID."
+    },
+    "level3": {
+      "email": "escalationsin@lenovo.com",
+      "portalUrl": "https://www.lenovo.com/in/en/contact/",
+      "notes": "Lenovo India Appellate / Senior Escalation Desk."
+    },
+    "officialGrievanceUrl": "https://www.lenovo.com/in/en/contact/",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "apple",
+    "brand": "Apple",
+    "category": "Electronics/Laptop",
+    "domains": ["apple.com", "support.apple.com"],
+    "level1": {
+      "phone": "000800-040-1966",
+      "portalUrl": "https://getsupport.apple.com/"
+    },
+    "level2": {
+      "email": "india_support@apple.com",
+      "portalUrl": "https://www.apple.com/in/contact/",
+      "sla": "3–5 working days",
+      "notes": "Ask for a Senior Advisor and quote your Apple Support Case ID."
+    },
+    "level3": {
+      "email": "grievance.india@apple.com",
+      "portalUrl": "https://www.apple.com/in/legal/statutory-warranty/",
+      "notes": "Apple India Statutory Grievance / Executive Relations."
+    },
+    "officialGrievanceUrl": "https://www.apple.com/in/contact/",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "samsung",
+    "brand": "Samsung",
+    "category": "Electronics/Laptop",
+    "domains": ["samsung.com"],
+    "level1": {
+      "email": "support.india@samsung.com",
+      "phone": "1800-40-7267864",
+      "portalUrl": "https://www.samsung.com/in/support/"
+    },
+    "level2": {
+      "email": "servicehead.in@samsung.com",
+      "portalUrl": "https://www.samsung.com/in/support/email-the-ceo/",
+      "sla": "48 hrs – 5 days",
+      "notes": "Quote your 10-digit Service Request / Job Sheet number."
+    },
+    "level3": {
+      "email": "ceo.india@samsung.com",
+      "portalUrl": "https://www.samsung.com/in/support/email-the-ceo/",
+      "notes": "Samsung India CEO Office Escalation Desk."
+    },
+    "officialGrievanceUrl": "https://www.samsung.com/in/support/contact/",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "oneplus",
+    "brand": "OnePlus",
+    "category": "Electronics/Laptop",
+    "domains": ["oneplus.in", "oneplus.com"],
+    "level1": {
+      "email": "onepluscare@oneplus.com",
+      "phone": "1800-102-8411",
+      "portalUrl": "https://www.oneplus.in/support"
+    },
+    "level2": {
+      "email": "grievance.india@oneplus.com",
+      "portalUrl": "https://www.oneplus.in/support/contact",
+      "sla": "48 hrs – 7 days",
+      "notes": "Attach IMEI / Serial Number and service centre job sheet."
+    },
+    "level3": {
+      "email": "escalations.in@oneplus.com",
+      "portalUrl": "https://www.oneplus.in/support/contact",
+      "notes": "OnePlus India Nodal / Senior Escalation Team."
+    },
+    "officialGrievanceUrl": "https://www.oneplus.in/support/contact",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "boat",
+    "brand": "boAt",
+    "category": "Electronics/Laptop",
+    "domains": ["boat-lifestyle.com"],
+    "level1": {
+      "email": "info@imaginemarketingindia.com",
+      "phone": "022-6918-1920",
+      "portalUrl": "https://support.boat-lifestyle.com/"
+    },
+    "level2": {
+      "email": "grievance@imaginemarketingindia.com",
+      "portalUrl": "https://www.boat-lifestyle.com/pages/grievance-redressal",
+      "sla": "48 hrs – 7 days",
+      "notes": "Include warranty ticket number and purchase invoice."
+    },
+    "level3": {
+      "email": "nodalofficer@imaginemarketingindia.com",
+      "portalUrl": "https://www.boat-lifestyle.com/pages/grievance-redressal",
+      "notes": "Imagine Marketing Ltd. (boAt) Nodal Officer."
+    },
+    "officialGrievanceUrl": "https://www.boat-lifestyle.com/pages/grievance-redressal",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "amazon-india",
+    "brand": "Amazon India",
+    "category": "E-Commerce",
+    "domains": ["amazon.in"],
+    "level1": {
+      "email": "cs-reply@amazon.in",
+      "phone": "1800-3000-9009",
+      "portalUrl": "https://www.amazon.in/gp/help/customer/contact-us"
+    },
+    "level2": {
+      "email": "grievance-officer@amazon.in",
+      "portalUrl": "https://www.amazon.in/gp/help/customer/display.html?nodeId=G201889740",
+      "sla": "48 hrs ack / 7–15 days",
+      "notes": "Statutory Grievance Officer under Consumer Protection (E-Commerce) Rules."
+    },
+    "level3": {
+      "email": "nodal-officer@amazon.in",
+      "portalUrl": "https://www.amazon.in/gp/help/customer/display.html?nodeId=G201889740",
+      "notes": "Amazon Seller Services Pvt. Ltd. Nodal / Executive Escalation."
+    },
+    "officialGrievanceUrl": "https://www.amazon.in/gp/help/customer/display.html?nodeId=G201889740",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "flipkart",
+    "brand": "Flipkart",
+    "category": "E-Commerce",
+    "domains": ["flipkart.com"],
+    "level1": {
+      "email": "cs@flipkart.com",
+      "phone": "044-45614700",
+      "portalUrl": "https://www.flipkart.com/helpcentre"
+    },
+    "level2": {
+      "email": "grievance.officer@flipkart.com",
+      "portalUrl": "https://www.flipkart.com/pages/grievance-redressal-mechanism",
+      "sla": "48 hrs ack / 7–15 days",
+      "notes": "Quote your Flipkart Order ID (OD...) and prior Incident ID."
+    },
+    "level3": {
+      "email": "nodal.officer@flipkart.com",
+      "portalUrl": "https://www.flipkart.com/pages/grievance-redressal-mechanism",
+      "notes": "Flipkart Internet Pvt. Ltd. Nodal / Appellate Officer."
+    },
+    "officialGrievanceUrl": "https://www.flipkart.com/pages/grievance-redressal-mechanism",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "myntra",
+    "brand": "Myntra",
+    "category": "E-Commerce",
+    "domains": ["myntra.com"],
+    "level1": {
+      "email": "support@myntra.com",
+      "phone": "080-61561999",
+      "portalUrl": "https://www.myntra.com/contactus"
+    },
+    "level2": {
+      "email": "grievance.officer@myntra.com",
+      "portalUrl": "https://www.myntra.com/contactus",
+      "sla": "48 hrs ack / 7 days",
+      "notes": "Include Myntra Order ID and return/refund reference number."
+    },
+    "level3": {
+      "email": "customergrievance@myntra.com",
+      "portalUrl": "https://www.myntra.com/contactus",
+      "notes": "Myntra Designs Pvt. Ltd. Senior Grievance Escalation."
+    },
+    "officialGrievanceUrl": "https://www.myntra.com/contactus",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "ajio",
+    "brand": "Ajio",
+    "category": "E-Commerce",
+    "domains": ["ajio.com"],
+    "level1": {
+      "email": "customercare@ajio.com",
+      "phone": "1800-889-9991",
+      "portalUrl": "https://www.ajio.com/selfcare"
+    },
+    "level2": {
+      "email": "grievance.officer@ajio.com",
+      "portalUrl": "https://www.ajio.com/selfcare",
+      "sla": "48 hrs ack / 7 days",
+      "notes": "Reliance Retail Ltd. (AJIO) Grievance Officer desk."
+    },
+    "level3": {
+      "email": "nodalofficer@ril.com",
+      "portalUrl": "https://www.ajio.com/selfcare",
+      "notes": "Reliance Retail Nodal / Appellate Escalation."
+    },
+    "officialGrievanceUrl": "https://www.ajio.com/selfcare",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "indigo",
+    "brand": "IndiGo",
+    "category": "Airline",
+    "domains": ["goindigo.in"],
+    "level1": {
+      "email": "customer.relations@goindigo.in",
+      "phone": "0124-6173838",
+      "portalUrl": "https://www.goindigo.in/contact-us.html"
+    },
+    "level2": {
+      "email": "nodalofficer@goindigo.in",
+      "portalUrl": "https://www.goindigo.in/contact-us.html",
+      "sla": "7 working days (DGCA CAR)",
+      "notes": "Quote PNR, flight number, date, and DGCA Passenger Charter rights."
+    },
+    "level3": {
+      "email": "appellateauthority@goindigo.in",
+      "portalUrl": "https://airsewa.gov.in/",
+      "notes": "IndiGo Appellate Authority (also file parallel ticket on DGCA AirSewa)."
+    },
+    "officialGrievanceUrl": "https://www.goindigo.in/contact-us.html",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "air-india",
+    "brand": "Air India",
+    "category": "Airline",
+    "domains": ["airindia.com", "airindia.in"],
+    "level1": {
+      "email": "contactus@airindia.com",
+      "phone": "011-69329333",
+      "portalUrl": "https://www.airindia.com/in/en/contact-us.html"
+    },
+    "level2": {
+      "email": "nodalofficer@airindia.com",
+      "portalUrl": "https://www.airindia.com/in/en/contact-us/grievance-redressal.html",
+      "sla": "7 working days (DGCA CAR)",
+      "notes": "Include PNR, e-ticket number, and prior Case Reference ID."
+    },
+    "level3": {
+      "email": "appellateauthority@airindia.com",
+      "portalUrl": "https://airsewa.gov.in/",
+      "notes": "Air India Appellate Authority + DGCA AirSewa escalation."
+    },
+    "officialGrievanceUrl": "https://www.airindia.com/in/en/contact-us/grievance-redressal.html",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "akasa-air",
+    "brand": "Akasa Air",
+    "category": "Airline",
+    "domains": ["akasaair.com"],
+    "level1": {
+      "email": "info@akasaair.com",
+      "phone": "+91 9606-112131",
+      "portalUrl": "https://www.akasaair.com/customer-support"
+    },
+    "level2": {
+      "email": "nodalofficer@akasaair.com",
+      "portalUrl": "https://www.akasaair.com/customer-support",
+      "sla": "7 working days (DGCA CAR)",
+      "notes": "Include PNR, booking reference, and boarding pass / delay proof."
+    },
+    "level3": {
+      "email": "appellateauthority@akasaair.com",
+      "portalUrl": "https://airsewa.gov.in/",
+      "notes": "Akasa Air Appellate Authority + DGCA AirSewa escalation."
+    },
+    "officialGrievanceUrl": "https://www.akasaair.com/customer-support",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "jio",
+    "brand": "Jio",
+    "category": "Telecom",
+    "domains": ["jio.com"],
+    "level1": {
+      "email": "care@jio.com",
+      "phone": "198 / 1800-889-9999",
+      "portalUrl": "https://www.jio.com/help/contact-us"
+    },
+    "level2": {
+      "email": "appellate@jio.com",
+      "portalUrl": "https://www.jio.com/en-in/regulatory",
+      "sla": "3–7 days (TRAI Norms)",
+      "notes": "Quote Service Request (SR) ID and registered Jio mobile/fiber number."
+    },
+    "level3": {
+      "email": "nodalofficer@jio.com",
+      "portalUrl": "https://www.jio.com/en-in/regulatory",
+      "notes": "Check your telecom circle Appellate Officer on Jio's TRAI page."
+    },
+    "officialGrievanceUrl": "https://www.jio.com/en-in/regulatory",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "airtel",
+    "brand": "Airtel",
+    "category": "Telecom",
+    "domains": ["airtel.in"],
+    "level1": {
+      "email": "121@airtel.com",
+      "phone": "198 / 121",
+      "portalUrl": "https://www.airtel.in/contact-us"
+    },
+    "level2": {
+      "email": "nodalofficer.kk@airtel.com",
+      "portalUrl": "https://www.airtel.in/airtel-presence/appellate-authority",
+      "sla": "3–7 days (TRAI Norms)",
+      "notes": "Verify your state telecom circle email on Airtel's official page."
+    },
+    "level3": {
+      "email": "appellate.kk@airtel.com",
+      "portalUrl": "https://www.airtel.in/airtel-presence/appellate-authority",
+      "notes": "TRAI Circle Appellate Authority (quote closed/open SR number)."
+    },
+    "officialGrievanceUrl": "https://www.airtel.in/airtel-presence/appellate-authority",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "vi",
+    "brand": "Vi",
+    "category": "Telecom",
+    "domains": ["myvi.in", "vodafoneidea.com"],
+    "level1": {
+      "email": "customercare@vodafoneidea.com",
+      "phone": "198 / 199",
+      "portalUrl": "https://www.myvi.in/help-support/contact-us"
+    },
+    "level2": {
+      "email": "nodalofficer@vodafoneidea.com",
+      "portalUrl": "https://www.myvi.in/help-support/appellate-authority",
+      "sla": "3–7 days (TRAI Norms)",
+      "notes": "Include complaint docket number and circle name."
+    },
+    "level3": {
+      "email": "appellateauthority@vodafoneidea.com",
+      "portalUrl": "https://www.myvi.in/help-support/appellate-authority",
+      "notes": "Vodafone Idea Circle Appellate Authority (TRAI escalation)."
+    },
+    "officialGrievanceUrl": "https://www.myvi.in/help-support/appellate-authority",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "swiggy",
+    "brand": "Swiggy",
+    "category": "Quick-Commerce & Food",
+    "domains": ["swiggy.com"],
+    "level1": {
+      "email": "support@swiggy.in",
+      "portalUrl": "https://www.swiggy.com/support"
+    },
+    "level2": {
+      "email": "grievances@swiggy.in",
+      "portalUrl": "https://www.swiggy.com/support",
+      "sla": "48 hrs ack / 7 days",
+      "notes": "Include Swiggy / Instamart Order ID and item photos."
+    },
+    "level3": {
+      "email": "escalations@swiggy.in",
+      "portalUrl": "https://www.swiggy.com/support",
+      "notes": "Bundl Technologies (Swiggy) Nodal / Senior Escalation Desk."
+    },
+    "officialGrievanceUrl": "https://www.swiggy.com/support",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "zomato",
+    "brand": "Zomato",
+    "category": "Quick-Commerce & Food",
+    "domains": ["zomato.com"],
+    "level1": {
+      "email": "order@zomato.com",
+      "portalUrl": "https://www.zomato.com/contact"
+    },
+    "level2": {
+      "email": "grievance@zomato.com",
+      "portalUrl": "https://www.zomato.com/policies/terms-of-service/",
+      "sla": "48 hrs ack / 7 days",
+      "notes": "Statutory Grievance Officer under E-Commerce Rules."
+    },
+    "level3": {
+      "email": "nodalofficer@zomato.com",
+      "portalUrl": "https://www.zomato.com/policies/terms-of-service/",
+      "notes": "Eternal / Zomato Ltd. Nodal Escalation Desk."
+    },
+    "officialGrievanceUrl": "https://www.zomato.com/policies/terms-of-service/",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "blinkit",
+    "brand": "Blinkit",
+    "category": "Quick-Commerce & Food",
+    "domains": ["blinkit.com"],
+    "level1": {
+      "email": "info@blinkit.com",
+      "portalUrl": "https://blinkit.com/contact"
+    },
+    "level2": {
+      "email": "grievance.officer@blinkit.com",
+      "portalUrl": "https://blinkit.com/terms",
+      "sla": "48 hrs ack / 7 days",
+      "notes": "Attach order invoice screenshot and photos of damaged/missing items."
+    },
+    "level3": {
+      "email": "nodalofficer@blinkit.com",
+      "portalUrl": "https://blinkit.com/terms",
+      "notes": "Blink Commerce Pvt. Ltd. Nodal Officer escalation."
+    },
+    "officialGrievanceUrl": "https://blinkit.com/terms",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "zepto",
+    "brand": "Zepto",
+    "category": "Quick-Commerce & Food",
+    "domains": ["zeptonow.com", "zepto.com"],
+    "level1": {
+      "email": "support@zeptonow.com",
+      "portalUrl": "https://www.zeptonow.com/customer-support"
+    },
+    "level2": {
+      "email": "grievance@zeptonow.com",
+      "portalUrl": "https://www.zeptonow.com/terms-of-use",
+      "sla": "48 hrs ack / 7 days",
+      "notes": "Quote Zepto Order ID and in-app chat denial screenshot."
+    },
+    "level3": {
+      "email": "legal@zeptonow.com",
+      "portalUrl": "https://www.zeptonow.com/terms-of-use",
+      "notes": "Kiranakart Technologies (Zepto) Legal / Nodal Escalation."
+    },
+    "officialGrievanceUrl": "https://www.zeptonow.com/terms-of-use",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "paytm",
+    "brand": "Paytm",
+    "category": "Fintech & Banking",
+    "domains": ["paytm.com"],
+    "level1": {
+      "email": "care@paytm.com",
+      "phone": "0120-4456-456",
+      "portalUrl": "https://paytm.com/care"
+    },
+    "level2": {
+      "email": "grievanceofficer@paytm.com",
+      "portalUrl": "https://paytm.com/company/terms-and-conditions?tab=grievance",
+      "sla": "7 working days (RBI/NPCI)",
+      "notes": "Include UTR / UPI Transaction ID and Ticket Reference ID."
+    },
+    "level3": {
+      "email": "nodalofficer@paytm.com",
+      "portalUrl": "https://cms.rbi.org.in/",
+      "notes": "Paytm Nodal Officer (eligible for RBI CMS Ombudsman after 30 days)."
+    },
+    "officialGrievanceUrl": "https://paytm.com/company/terms-and-conditions?tab=grievance",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "phonepe",
+    "brand": "PhonePe",
+    "category": "Fintech & Banking",
+    "domains": ["phonepe.com"],
+    "level1": {
+      "email": "support@phonepe.com",
+      "phone": "080-68727374",
+      "portalUrl": "https://support.phonepe.com/"
+    },
+    "level2": {
+      "email": "grievance@phonepe.com",
+      "portalUrl": "https://www.phonepe.com/grievance-policy/",
+      "sla": "7 working days (RBI/NPCI)",
+      "notes": "Quote UPI Transaction ID / UTR and prior PhonePe ticket ID."
+    },
+    "level3": {
+      "email": "nodalofficer@phonepe.com",
+      "portalUrl": "https://cms.rbi.org.in/",
+      "notes": "PhonePe Nodal Officer (escalate to RBI CMS Ombudsman after 30 days)."
+    },
+    "officialGrievanceUrl": "https://www.phonepe.com/grievance-policy/",
+    "lastVerified": "2026-04"
+  },
+  {
+    "id": "hdfc-bank",
+    "brand": "HDFC Bank",
+    "category": "Fintech & Banking",
+    "domains": ["hdfcbank.com"],
+    "level1": {
+      "email": "support@hdfcbank.com",
+      "phone": "1800-1600 / 1800-2600",
+      "portalUrl": "https://www.hdfcbank.com/personal/need-help/contact-us"
+    },
+    "level2": {
+      "email": "grievance.redressal@hdfcbank.com",
+      "portalUrl": "https://www.hdfcbank.com/personal/need-help/contact-us/grievance-redressal",
+      "sla": "7 working days (RBI)",
+      "notes": "Quote Service Request / Interaction ID and masked account/card digits."
+    },
+    "level3": {
+      "email": "pno@hdfcbank.com",
+      "portalUrl": "https://cms.rbi.org.in/",
+      "notes": "Principal Nodal Officer (escalate to RBI Integrated Ombudsman after 30 days)."
+    },
+    "officialGrievanceUrl": "https://www.hdfcbank.com/personal/need-help/contact-us/grievance-redressal",
+    "lastVerified": "2026-04"
+  }
+]
