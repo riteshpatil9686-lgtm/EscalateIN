@@ -78,7 +78,7 @@ When a brand refuses a refund, drags out a warranty repair, or ignores customer 
 ## Installation
 
 ### Option 1: Install via GitHub Releases (30 Seconds)
-1. Download **`EscalateIN-v1.0.0.zip`** from the [Releases](https://github.com/riteshpatil9686-lgtm/-EscalateIN/releases) page.
+1. Download **`EscalateIN-v1.0.0.zip`** from the [Releases](https://github.com/riteshpatil9686-lgtm/EscalateIN/releases) page.
 2. Unzip the archive to a permanent folder on your computer (`manifest.json` sits directly inside the extracted folder).
 3. Open Chrome and go to `chrome://extensions`.
 4. Turn on **Developer mode** (top-right toggle).
@@ -89,8 +89,8 @@ When a brand refuses a refund, drags out a warranty repair, or ignores customer 
 Requires **Node.js 18+** (Node 20 recommended):
 
 ```bash
-git clone https://github.com/riteshpatil9686-lgtm/-EscalateIN.git
-cd -EscalateIN
+git clone https://github.com/riteshpatil9686-lgtm/EscalateIN.git
+cd EscalateIN
 npm install
 npm run build
 ```
