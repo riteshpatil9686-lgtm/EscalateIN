@@ -8,53 +8,52 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: [
+          'Inter',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+        mono: [
+          'JetBrains Mono',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
       },
       colors: {
-        parchment: {
-          DEFAULT: '#F7F8F5',
-          subtle: '#EFF2EC',
-          line: '#E2E7DF',
-          strong: '#D4DCD1',
+        canvas: {
+          DEFAULT: '#F8FAFC',
+          dark: '#0B1120',
         },
-        forest: {
-          bg: '#101513',
-          card: '#171E1B',
-          subtle: '#1E2723',
-          line: '#27332E',
-          strong: '#34443D',
+        surface: {
+          DEFAULT: '#FFFFFF',
+          muted: '#F1F5F9',
+          dark: '#111827',
+          darkMuted: '#1E293B',
         },
-        ink: {
-          DEFAULT: '#1A211E',
-          muted: '#526059',
-          faint: '#76857D',
-          light: '#EFF3F0',
-          lightMuted: '#A2B1A9',
+        hairline: {
+          DEFAULT: '#E2E8F0',
+          strong: '#CBD5E1',
+          dark: '#1E293B',
+          darkStrong: '#334155',
         },
-        sage: {
-          DEFAULT: '#1F5A45',
-          hover: '#184736',
-          mid: '#2A7258',
-          mint: '#5FB390',
-          tint: '#E7F1EC',
-          darkTint: '#1B3128',
+        brand: {
+          DEFAULT: '#2563EB',
+          hover: '#1D4ED8',
+          tint: '#EFF6FF',
+          dark: '#3B82F6',
+          darkTint: '#172554',
         },
-        amberAlert: {
-          DEFAULT: '#B45309',
-          soft: '#FEF7EC',
-          border: '#F2D5A3',
-          darkSoft: '#292112',
-          darkBorder: '#573F17',
-          darkText: '#F5B553',
-        },
-        crimson: {
-          DEFAULT: '#A12A2A',
-          soft: '#FDF2F2',
-          border: '#F3C7C7',
-          darkSoft: '#2A1818',
-          darkBorder: '#5C2B2B',
-          darkText: '#EA7B7B',
-        },
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(15, 23, 42, 0.04)',
       },
     },
   },

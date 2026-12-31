@@ -70,7 +70,6 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Live Brand Autocomplete Combobox state
   const [comboOpen, setComboOpen] = useState(false);
   const [highlightedIdx, setHighlightedIdx] = useState(-1);
   const comboboxRef = useRef<HTMLDivElement | null>(null);
@@ -85,7 +84,6 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
   const hasTypedBrand = form.brandName.trim().length > 0;
   const showUnlistedHint = hasTypedBrand && brandSuggestions.length === 0;
 
-  // Close autocomplete dropdown on outside click
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
       if (
@@ -174,21 +172,21 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
   };
 
   const inputClass =
-    'w-full rounded-lg border border-parchment-line bg-parchment/60 px-2.5 py-1.5 text-xs text-ink outline-none transition placeholder:text-ink-faint focus:border-sage focus:bg-white dark:border-forest-line dark:bg-forest-subtle dark:text-ink-light dark:placeholder:text-ink-lightMuted/60 dark:focus:border-sage-mint dark:focus:bg-forest-card';
-  const labelClass = 'mb-1 block text-[11px] font-medium text-ink-muted dark:text-ink-lightMuted';
+    'w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:placeholder:text-[#64748B] dark:focus:border-[#3B82F6]';
+  const labelClass = 'mb-1 block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]';
   const sectionClass =
-    'space-y-2.5 rounded-xl bg-white p-3.5 shadow-[0_1px_2px_rgba(26,33,30,0.05)] dark:bg-forest-card dark:shadow-none';
+    'space-y-2.5 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none';
   const sectionTitleClass =
-    'text-[10px] font-bold uppercase tracking-wider text-sage dark:text-sage-mint';
+    'text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]';
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-parchment dark:bg-forest-bg">
-      <div className="flex items-center justify-between border-b border-parchment-line bg-white px-3 py-2.5 dark:border-forest-line dark:bg-forest-card">
+    <div className="fixed inset-0 z-40 flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120]">
+      <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-white px-3.5 py-2.5 dark:border-[#1E293B] dark:bg-[#111827]">
         <div>
-          <h2 className="text-sm font-bold tracking-tight text-ink dark:text-ink-light">
+          <h2 className="text-sm font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
             {isEditing ? 'Edit Case Details' : 'Create New Case'}
           </h2>
-          <p className="text-[11px] text-ink-muted dark:text-ink-lightMuted">
+          <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             Stored privately on your device only
           </p>
         </div>
@@ -196,7 +194,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close form"
-          className="flex h-7 w-7 items-center justify-center rounded-md text-ink-muted hover:bg-parchment-subtle hover:text-ink dark:text-ink-lightMuted dark:hover:bg-forest-subtle dark:hover:text-ink-light"
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:border-[#1E293B] dark:text-[#94A3B8] dark:hover:bg-[#1E293B] dark:hover:text-[#F8FAFC]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -205,7 +203,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
       <form onSubmit={(e) => void handleSubmit(e)} className="flex min-h-0 flex-1 flex-col">
         <div className="flex-1 space-y-3 overflow-y-auto px-3 py-3">
           {error && (
-            <div className="rounded-lg border border-crimson-border bg-crimson-soft px-3 py-2 text-xs text-crimson dark:border-crimson-darkBorder dark:bg-crimson-darkSoft dark:text-crimson-darkText">
+            <div className="rounded-lg border border-red-200 bg-[#FEF2F2] px-3 py-2 text-xs text-[#DC2626] dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
               {error}
             </div>
           )}
@@ -257,7 +255,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                 <ul
                   id="brand-suggestions-listbox"
                   role="listbox"
-                  className="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-lg border border-parchment-line bg-white py-1 shadow-lg dark:border-forest-line dark:bg-forest-card"
+                  className="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white py-1 shadow-lg dark:border-[#1E293B] dark:bg-[#111827]"
                 >
                   {brandSuggestions.map((s, idx) => {
                     const active = idx === highlightedIdx;
@@ -273,19 +271,19 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                         onMouseEnter={() => setHighlightedIdx(idx)}
                         className={`cursor-pointer px-2.5 py-1.5 transition ${
                           active
-                            ? 'bg-sage-tint dark:bg-sage-darkTint'
-                            : 'hover:bg-parchment-subtle/80 dark:hover:bg-forest-subtle'
+                            ? 'bg-[#EFF6FF] dark:bg-[#172554]/60'
+                            : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-xs font-semibold text-ink dark:text-ink-light">
+                          <span className="truncate text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                             {s.brand}
                           </span>
                           <span
-                            className={`inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                            className={`inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-semibold ${
                               s.tier === 1
-                                ? 'bg-sage text-white dark:bg-sage-mid'
-                                : 'bg-sage-tint text-sage dark:bg-sage-darkTint dark:text-sage-mint'
+                                ? 'bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172554] dark:text-[#60A5FA]'
+                                : 'bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-400'
                             }`}
                           >
                             {s.tier === 1 ? (
@@ -296,7 +294,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                             {s.badge}
                           </span>
                         </div>
-                        <div className="mt-0.5 truncate text-[10px] text-ink-muted dark:text-ink-lightMuted">
+                        <div className="mt-0.5 truncate text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                           {s.legalName}
                         </div>
                       </li>
@@ -306,7 +304,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
               )}
 
               {showUnlistedHint && (
-                <p className="mt-1 text-[10px] leading-snug text-ink-muted dark:text-ink-lightMuted">
+                <p className="mt-1 text-[10px] leading-snug text-[#64748B] dark:text-[#94A3B8]">
                   Not in our directory yet — you can still save all proof and add their email/address in the Ladder tab.
                 </p>
               )}
@@ -356,7 +354,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                 placeholder="e.g., OD123456789 / RMA-7741"
                 value={form.orderId}
                 onChange={(e) => setForm({ ...form, orderId: e.target.value })}
-                className={inputClass}
+                className={`${inputClass} font-mono tabular-lining`}
               />
             </div>
 
@@ -394,7 +392,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                   onChange={(e) =>
                     setForm({ ...form, amountPaid: Math.max(0, Number(e.target.value) || 0) })
                   }
-                  className={inputClass}
+                  className={`${inputClass} tabular-lining`}
                 />
               </div>
 
@@ -415,15 +413,15 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                       compensationClaimed: Math.max(0, Number(e.target.value) || 0),
                     })
                   }
-                  className={inputClass}
+                  className={`${inputClass} tabular-lining`}
                 />
               </div>
             </div>
 
-            <div className="flex items-start gap-1.5 rounded-lg bg-sage-tint/70 px-2.5 py-2 text-[11px] leading-snug text-ink dark:bg-sage-darkTint dark:text-ink-light">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage dark:text-sage-mint" />
+            <div className="flex items-start gap-1.5 rounded-lg border border-blue-100 bg-[#EFF6FF] px-2.5 py-2 text-[11px] leading-snug text-[#475569] dark:border-blue-900/50 dark:bg-[#172554]/50 dark:text-[#CBD5E1]">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB] dark:text-[#3B82F6]" />
               <span>
-                <strong>Why Amount Paid matters:</strong> Under CPA 2019, your court level and filing fee depend strictly on what you paid—not extra compensation claimed.
+                <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Why Amount Paid matters:</strong> Under CPA 2019, your court level and filing fee depend strictly on what you paid—not extra compensation claimed.
               </span>
             </div>
 
@@ -437,7 +435,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                   type="date"
                   value={form.purchaseDate}
                   onChange={(e) => setForm({ ...form, purchaseDate: e.target.value })}
-                  className={inputClass}
+                  className={`${inputClass} tabular-lining`}
                 />
               </div>
 
@@ -450,7 +448,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                   type="date"
                   value={form.causeOfActionDate}
                   onChange={(e) => setForm({ ...form, causeOfActionDate: e.target.value })}
-                  className={inputClass}
+                  className={`${inputClass} tabular-lining`}
                 />
               </div>
             </div>
@@ -488,7 +486,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                   type="date"
                   value={form.lastEscalationDate}
                   onChange={(e) => setForm({ ...form, lastEscalationDate: e.target.value })}
-                  className={inputClass}
+                  className={`${inputClass} tabular-lining`}
                 />
               </div>
             </div>
@@ -552,7 +550,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                       complainant: { ...form.complainant, phone: e.target.value },
                     })
                   }
-                  className={inputClass}
+                  className={`${inputClass} tabular-lining`}
                 />
               </div>
             </div>
@@ -637,24 +635,24 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
                     customOfficerEmail: e.target.value,
                   })
                 }
-                className={inputClass}
+                className={`${inputClass} font-mono`}
               />
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-parchment-line bg-white px-3 py-2.5 dark:border-forest-line dark:bg-forest-card">
+        <div className="flex items-center justify-end gap-2 border-t border-[#E2E8F0] bg-white px-3.5 py-2.5 dark:border-[#1E293B] dark:bg-[#111827]">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-parchment-subtle px-3 py-1.5 text-xs font-semibold text-ink-muted hover:bg-parchment-line hover:text-ink dark:bg-forest-subtle dark:text-ink-lightMuted dark:hover:bg-forest-line dark:hover:text-ink-light"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#94A3B8] dark:hover:bg-[#1E293B] dark:hover:text-[#F8FAFC]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-sage px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-sage-hover disabled:opacity-60 dark:bg-sage-mid dark:hover:bg-sage"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-1.5 text-xs font-semibold text-white shadow-card transition hover:bg-[#1D4ED8] disabled:opacity-60 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
           >
             <Save className="h-3.5 w-3.5" />
             <span>{saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Case'}</span>

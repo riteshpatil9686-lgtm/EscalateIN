@@ -55,22 +55,22 @@ const MEDIA_BADGE_META: Record<
   image: {
     label: 'Image',
     icon: ImageIcon,
-    pillClass: 'bg-sage-tint text-sage dark:bg-sage-darkTint dark:text-sage-mint',
+    pillClass: 'bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172554] dark:text-[#60A5FA]',
   },
   pdf: {
     label: 'PDF',
     icon: FileText,
-    pillClass: 'bg-amberAlert-soft text-amberAlert dark:bg-amberAlert-darkSoft dark:text-amberAlert-darkText',
+    pillClass: 'bg-[#FFFBEB] text-[#D97706] dark:bg-amber-950/50 dark:text-amber-400',
   },
   audio: {
     label: 'Audio',
     icon: FileAudio,
-    pillClass: 'bg-parchment-subtle text-ink dark:bg-forest-subtle dark:text-ink-light',
+    pillClass: 'bg-[#F1F5F9] text-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1]',
   },
   video: {
     label: 'Video',
     icon: FileVideo,
-    pillClass: 'bg-parchment-subtle text-ink dark:bg-forest-subtle dark:text-ink-light',
+    pillClass: 'bg-[#F1F5F9] text-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1]',
   },
 };
 
@@ -152,15 +152,15 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
   };
 
   return (
-    <article className="overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
+    <article className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
       {/* Top Bar */}
-      <div className="flex items-center justify-between gap-1.5 border-b border-parchment-line px-2.5 py-2 dark:border-forest-line">
+      <div className="flex items-center justify-between gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 dark:border-[#1E293B] dark:bg-[#0B1120]/50">
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
-          <span className="shrink-0 rounded bg-sage-tint px-1.5 py-0.5 text-[10px] font-bold text-sage dark:bg-sage-darkTint dark:text-sage-mint">
+          <span className="shrink-0 rounded-md bg-[#0F172A] px-1.5 py-0.5 font-mono text-[10px] font-medium text-white dark:bg-[#1E293B] dark:text-[#F8FAFC]">
             {refBadge}
           </span>
           <span
-            className={`inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${meta.pillClass}`}
+            className={`inline-flex shrink-0 items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${meta.pillClass}`}
           >
             <TypeIcon className="h-2.5 w-2.5" />
             {meta.label}
@@ -174,7 +174,7 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
                 category: e.target.value as EvidenceCategory,
               })
             }
-            className="min-w-0 max-w-[125px] truncate rounded border border-parchment-line bg-parchment/70 px-1.5 py-0.5 text-[11px] font-medium text-ink outline-none focus:border-sage dark:border-forest-line dark:bg-forest-subtle dark:text-ink-light dark:focus:border-sage-mint"
+            className="min-w-0 max-w-[125px] truncate rounded-md border border-[#E2E8F0] bg-white px-1.5 py-0.5 text-[11px] font-medium text-[#334155] outline-none focus:border-[#2563EB] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#CBD5E1] dark:focus:border-[#3B82F6]"
           >
             {EVIDENCE_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -189,16 +189,16 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
           onClick={() => void onDelete(item.id)}
           title="Delete proof item"
           aria-label={`Delete ${refBadge}`}
-          className="shrink-0 rounded p-1 text-ink-faint transition hover:bg-crimson-soft hover:text-crimson dark:text-ink-lightMuted dark:hover:bg-crimson-darkSoft dark:hover:text-crimson-darkText"
+          className="shrink-0 rounded-md p-1 text-[#64748B] transition hover:bg-[#FEF2F2] hover:text-[#DC2626] dark:text-[#94A3B8] dark:hover:bg-red-950/50 dark:hover:text-red-400"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>
 
       {/* Content */}
-      <div className="space-y-2 p-2.5">
+      <div className="space-y-2 p-3">
         {isImage && item.imageDataUrl ? (
-          <div className="group relative overflow-hidden rounded-lg bg-parchment-subtle dark:bg-forest-bg">
+          <div className="group relative overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] dark:border-[#1E293B] dark:bg-[#0B1120]">
             <img
               src={item.imageDataUrl}
               alt={item.note || refBadge}
@@ -209,23 +209,23 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
               type="button"
               onClick={() => onPreview(item, refBadge)}
               title="Inspect full image"
-              className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-md bg-ink/80 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm transition hover:bg-ink"
+              className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-md bg-[#0F172A]/80 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm transition hover:bg-[#0F172A]"
             >
               <Maximize2 className="h-2.5 w-2.5" />
               <span>View</span>
             </button>
           </div>
         ) : (
-          <div className="flex items-center justify-between gap-2 rounded-lg bg-parchment-subtle/80 px-2.5 py-2 dark:bg-forest-subtle">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 dark:border-[#1E293B] dark:bg-[#0B1120]/60">
             <div className="flex min-w-0 items-center gap-2">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white text-sage shadow-sm dark:bg-forest-card dark:text-sage-mint">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#2563EB] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#3B82F6]">
                 <TypeIcon className="h-4 w-4" />
               </div>
               <div className="min-w-0">
-                <div className="truncate text-xs font-semibold text-ink dark:text-ink-light">
+                <div className="truncate font-mono text-[11px] font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                   {item.fileName || `${meta.label} attachment`}
                 </div>
-                <div className="text-[10px] text-ink-muted dark:text-ink-lightMuted">
+                <div className="text-[10px] tabular-lining text-[#64748B] dark:text-[#94A3B8]">
                   {formatBytes(item.sizeBytes)} •{' '}
                   {item.storedLocally && item.fileBlob
                     ? 'Saved in local vault'
@@ -238,7 +238,7 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
                 type="button"
                 onClick={handleOpenLocalBlob}
                 title="Download original file"
-                className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-[10px] font-semibold text-sage shadow-sm hover:bg-sage-tint dark:bg-forest-card dark:text-sage-mint dark:hover:bg-sage-darkTint"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2 py-1 text-[10px] font-semibold text-[#2563EB] hover:bg-[#EFF6FF] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#3B82F6]"
               >
                 <Download className="h-3 w-3" />
                 <span>Save</span>
@@ -258,17 +258,17 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
             placeholder="1-line factual note (e.g., Invoice showing full payment)..."
-            className="w-full rounded-md border border-parchment-line bg-parchment/60 px-2 py-1.5 pr-12 text-xs text-ink outline-none transition placeholder:text-ink-faint focus:border-sage focus:bg-white dark:border-forest-line dark:bg-forest-subtle dark:text-ink-light dark:focus:border-sage-mint dark:focus:bg-forest-card"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 pr-12 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/15 dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:focus:border-[#3B82F6]"
           />
           {savedFlash && (
-            <span className="pointer-events-none absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-0.5 text-[10px] font-semibold text-sage dark:text-sage-mint">
+            <span className="pointer-events-none absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-0.5 text-[10px] font-semibold text-[#059669] dark:text-emerald-400">
               <Check className="h-3 w-3" />
               Saved
             </span>
           )}
         </div>
 
-        {/* Non-image extra fields: Duration/Summary Note + Cloud/Drive Share Link */}
+        {/* Non-image extra fields */}
         {!isImage && (
           <div className="space-y-1.5">
             <input
@@ -284,11 +284,11 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
                   ? 'Duration / key moment (e.g., 6m 40s — agent refuses refund at 03:12)'
                   : 'Summary (e.g., 3-page GST invoice + warranty terms)'
               }
-              className="w-full rounded-md border border-parchment-line bg-parchment/60 px-2 py-1 text-[11px] text-ink outline-none transition placeholder:text-ink-faint focus:border-sage focus:bg-white dark:border-forest-line dark:bg-forest-subtle dark:text-ink-light dark:focus:border-sage-mint"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:focus:border-[#3B82F6]"
             />
             <div className="flex items-center gap-1.5">
               <div className="relative flex-1">
-                <Link2 className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-ink-faint" />
+                <Link2 className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-[#94A3B8]" />
                 <input
                   type="url"
                   value={cloudDraft}
@@ -298,7 +298,7 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
                     if (e.key === 'Enter') e.currentTarget.blur();
                   }}
                   placeholder="Optional Google Drive / Cloud link (clickable in PDF)"
-                  className="w-full rounded-md border border-parchment-line bg-parchment/60 py-1 pl-6 pr-2 text-[11px] text-ink outline-none transition placeholder:text-ink-faint focus:border-sage focus:bg-white dark:border-forest-line dark:bg-forest-subtle dark:text-ink-light dark:focus:border-sage-mint"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1 pl-6 pr-2 text-[11px] text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:focus:border-[#3B82F6]"
                 />
               </div>
               {item.cloudLink && /^https?:\/\//i.test(item.cloudLink) && (
@@ -307,7 +307,7 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
                   target="_blank"
                   rel="noreferrer"
                   title="Open cloud link"
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-sage-tint text-sage hover:opacity-85 dark:bg-sage-darkTint dark:text-sage-mint"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#EFF6FF] text-[#2563EB] hover:bg-blue-100 dark:bg-[#172554] dark:text-[#60A5FA]"
                 >
                   <ExternalLink className="h-3 w-3" />
                 </a>
@@ -316,9 +316,9 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-ink-faint dark:text-ink-lightMuted">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] tabular-lining text-[#64748B] dark:text-[#94A3B8]">
           <span>{formatIST(item.timestamp)}</span>
-          <span className="font-medium tabular-nums">{formatBytes(item.sizeBytes)}</span>
+          <span className="font-mono font-medium">{formatBytes(item.sizeBytes)}</span>
         </div>
 
         {item.sourceUrl && (
@@ -326,7 +326,7 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({
             href={item.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex max-w-full items-center gap-1 truncate text-[10px] text-sage hover:underline dark:text-sage-mint"
+            className="inline-flex max-w-full items-center gap-1 truncate text-[10px] text-[#2563EB] hover:underline dark:text-[#3B82F6]"
           >
             <ExternalLink className="h-2.5 w-2.5 shrink-0" />
             <span className="truncate">{item.sourceUrl}</span>
@@ -363,7 +363,6 @@ export const VaultTab: React.FC<VaultTabProps> = ({
     [evidence]
   );
 
-  // Compute exact ref labels matching PDF output: Images -> Annexure A, B... ; Other media -> Media #1, #2...
   const labeledEvidence = useMemo(() => {
     let imgIdx = 0;
     let mediaIdx = 0;
@@ -491,11 +490,11 @@ export const VaultTab: React.FC<VaultTabProps> = ({
   return (
     <div className="space-y-3 pb-3">
       {/* Capture & Multi-Format Upload Controls */}
-      <section className="space-y-2.5 rounded-xl bg-white p-3.5 shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
+      <section className="space-y-2.5 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
         <div className="flex items-center justify-between gap-2">
           <label
             htmlFor="default-evidence-category"
-            className="text-[11px] font-medium text-ink-muted dark:text-ink-lightMuted"
+            className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]"
           >
             Tag new proof as:
           </label>
@@ -503,7 +502,7 @@ export const VaultTab: React.FC<VaultTabProps> = ({
             id="default-evidence-category"
             value={defaultCategory}
             onChange={(e) => setDefaultCategory(e.target.value as EvidenceCategory)}
-            className="rounded-md border border-parchment-line bg-parchment/70 px-2 py-1 text-[11px] font-semibold text-ink outline-none focus:border-sage dark:border-forest-line dark:bg-forest-subtle dark:text-ink-light dark:focus:border-sage-mint"
+            className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1 text-[11px] font-semibold text-[#0F172A] outline-none focus:border-[#2563EB] dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:focus:border-[#3B82F6]"
           >
             {EVIDENCE_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -513,12 +512,12 @@ export const VaultTab: React.FC<VaultTabProps> = ({
           </select>
         </div>
 
-        {/* Unmistakable Primary CTA */}
+        {/* Primary CTA */}
         <button
           type="button"
           disabled={capturing}
           onClick={() => void onCaptureTab(defaultCategory)}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sage px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-sage-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-sage-mid dark:hover:bg-sage"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-semibold text-white shadow-card transition hover:bg-[#1D4ED8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
         >
           {capturing ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -547,22 +546,22 @@ export const VaultTab: React.FC<VaultTabProps> = ({
           }}
           className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-3 py-3 text-center transition ${
             isDragging
-              ? 'border-sage bg-sage-tint/70 dark:border-sage-mint dark:bg-sage-darkTint'
-              : 'border-parchment-strong bg-parchment/70 hover:border-sage hover:bg-sage-tint/40 dark:border-forest-strong dark:bg-forest-subtle/70 dark:hover:border-sage-mint'
+              ? 'border-[#2563EB] bg-[#EFF6FF] dark:border-[#3B82F6] dark:bg-[#172554]/50'
+              : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#2563EB] hover:bg-[#EFF6FF]/50 dark:border-[#334155] dark:bg-[#0B1120]/60 dark:hover:border-[#3B82F6]'
           }`}
         >
           {uploading ? (
-            <div className="flex items-center gap-2 text-xs font-semibold text-sage dark:text-sage-mint">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#2563EB] dark:text-[#3B82F6]">
               <Loader2 className="h-4 w-4 animate-spin" />
               <span>Saving to local vault...</span>
             </div>
           ) : (
             <>
-              <Paperclip className="h-4 w-4 text-sage dark:text-sage-mint" />
-              <p className="mt-1 text-[11px] font-semibold text-ink dark:text-ink-light">
+              <Paperclip className="h-4 w-4 text-[#2563EB] dark:text-[#3B82F6]" />
+              <p className="mt-1 text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                 Attach Images, PDFs, Call Audio or Videos
               </p>
-              <p className="mt-0.5 text-[10px] text-ink-muted dark:text-ink-lightMuted">
+              <p className="mt-0.5 text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                 PNG/JPG auto-embed in PDF • PDF/MP3/M4A/WAV/MP4 logged with cloud links
               </p>
             </>
@@ -590,15 +589,15 @@ export const VaultTab: React.FC<VaultTabProps> = ({
 
       {/* Chronological Timeline Header */}
       <div className="flex items-center justify-between px-0.5 text-[11px]">
-        <span className="font-bold text-ink dark:text-ink-light">
+        <span className="font-bold tracking-[-0.01em] text-[#0F172A] dark:text-[#F8FAFC]">
           Timeline ({imageCount} {imageCount === 1 ? 'Annexure' : 'Annexures'}
           {mediaCount > 0 ? ` • ${mediaCount} Media` : ''})
         </span>
         <span
-          className={`font-semibold tabular-nums ${
+          className={`font-mono text-[10px] font-medium tabular-lining ${
             imageBytes > 4.2 * 1024 * 1024
-              ? 'text-amberAlert dark:text-amberAlert-darkText'
-              : 'text-ink-muted dark:text-ink-lightMuted'
+              ? 'text-[#D97706] dark:text-amber-400'
+              : 'text-[#64748B] dark:text-[#94A3B8]'
           }`}
         >
           PDF imgs: {formatBytes(imageBytes)} / 5 MB
@@ -607,7 +606,7 @@ export const VaultTab: React.FC<VaultTabProps> = ({
 
       {/* Chronological Evidence Cards */}
       {labeledEvidence.length === 0 ? (
-        <div className="rounded-xl bg-white p-5 text-center text-xs text-ink-muted shadow-[0_1px_2px_rgba(26,33,30,0.05)] dark:bg-forest-card dark:text-ink-lightMuted">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 text-center text-xs text-[#64748B] shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#94A3B8]">
           No proof saved yet. Capture your order page, support chat, or attach invoices, call recordings, and defect videos above.
         </div>
       ) : (
@@ -628,18 +627,18 @@ export const VaultTab: React.FC<VaultTabProps> = ({
       {/* Lightbox Image Preview */}
       {previewItem && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-forest-bg/95 p-3 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex flex-col bg-[#0B1120]/95 p-3 backdrop-blur-sm"
           onClick={() => setPreviewItem(null)}
         >
           <div
-            className="mb-2 flex items-center justify-between text-ink-light"
+            className="mb-2 flex items-center justify-between text-[#F8FAFC]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0">
-              <span className="rounded bg-sage-mid px-1.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="rounded-md bg-[#2563EB] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
                 {previewItem.label}
               </span>
-              <span className="ml-2 text-xs font-medium text-ink-lightMuted">
+              <span className="ml-2 text-xs font-medium text-[#CBD5E1]">
                 {previewItem.item.category}
               </span>
             </div>
@@ -665,11 +664,11 @@ export const VaultTab: React.FC<VaultTabProps> = ({
           </div>
 
           <div
-            className="mt-2 rounded-lg bg-forest-card px-3 py-2 text-[11px] text-ink-light"
+            className="mt-2 rounded-lg border border-[#1E293B] bg-[#111827] px-3 py-2 text-[11px] text-[#F8FAFC]"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="font-medium">{previewItem.item.note}</p>
-            <p className="mt-0.5 text-[10px] text-ink-lightMuted">
+            <p className="mt-0.5 font-mono text-[10px] tabular-lining text-[#94A3B8]">
               {formatIST(previewItem.item.timestamp)} • {formatBytes(previewItem.item.sizeBytes)}
             </p>
           </div>

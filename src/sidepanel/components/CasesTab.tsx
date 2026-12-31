@@ -89,29 +89,33 @@ export const CasesTab: React.FC<CasesTabProps> = ({
 
   return (
     <div className="space-y-3 pb-3">
-      {/* Active Case Summary */}
-      <section className="rounded-xl bg-white p-3.5 shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
+      {/* Main Case Summary Card */}
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded bg-sage-tint px-1.5 py-0.5 text-[10px] font-semibold text-sage dark:bg-sage-darkTint dark:text-sage-mint">
+              <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1]">
                 {activeCase.category}
               </span>
               {activeCase.brandName && (
-                <span className="rounded bg-parchment-subtle px-1.5 py-0.5 text-[10px] font-semibold text-ink-muted dark:bg-forest-subtle dark:text-ink-lightMuted">
+                <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1]">
                   {activeCase.brandName}
                 </span>
               )}
             </div>
-            <h2 className="mt-1.5 text-[13px] font-bold leading-snug tracking-tight text-ink dark:text-ink-light">
+            <h2 className="mt-2 text-[14px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
               {activeCase.title}
             </h2>
-            {(activeCase.productName || activeCase.orderId) && (
-              <p className="mt-0.5 text-[11px] text-ink-muted dark:text-ink-lightMuted">
+            {activeCase.productName && (
+              <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
                 {activeCase.productName}
-                {activeCase.productName && activeCase.orderId ? ' • ' : ''}
-                {activeCase.orderId ? `ID: ${activeCase.orderId}` : ''}
               </p>
+            )}
+            {activeCase.orderId && (
+              <div className="mt-1 inline-flex max-w-full items-center gap-1 rounded bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#475569] tabular-lining dark:bg-[#1E293B] dark:text-[#94A3B8]">
+                <span className="text-[#64748B]">ID:</span>
+                <span className="truncate">{activeCase.orderId}</span>
+              </div>
             )}
           </div>
 
@@ -120,7 +124,7 @@ export const CasesTab: React.FC<CasesTabProps> = ({
               type="button"
               onClick={onEditCase}
               title="Edit case details"
-              className="inline-flex items-center gap-1 rounded-md bg-parchment-subtle px-2 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-parchment-line dark:bg-forest-subtle dark:text-ink-light dark:hover:bg-forest-line"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#334155] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#CBD5E1] dark:hover:bg-[#1E293B]"
             >
               <Edit3 className="h-3 w-3" />
               <span>Edit</span>
@@ -130,7 +134,7 @@ export const CasesTab: React.FC<CasesTabProps> = ({
               onClick={() => setConfirmDelete((prev) => !prev)}
               title="Delete case"
               aria-label="Delete case"
-              className="flex h-7 w-7 items-center justify-center rounded-md text-ink-faint transition hover:bg-crimson-soft hover:text-crimson dark:text-ink-lightMuted dark:hover:bg-crimson-darkSoft dark:hover:text-crimson-darkText"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] transition hover:bg-[#FEF2F2] hover:text-[#DC2626] dark:text-[#94A3B8] dark:hover:bg-red-950/50 dark:hover:text-red-400"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -138,13 +142,13 @@ export const CasesTab: React.FC<CasesTabProps> = ({
         </div>
 
         {confirmDelete && (
-          <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-crimson-border bg-crimson-soft px-2.5 py-2 text-[11px] text-crimson dark:border-crimson-darkBorder dark:bg-crimson-darkSoft dark:text-crimson-darkText">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-red-200 bg-[#FEF2F2] px-3 py-2 text-[11px] text-[#DC2626] dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
             <span>Delete this case &amp; its {evidenceCount} proof files?</span>
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setConfirmDelete(false)}
-                className="rounded px-2 py-1 font-medium hover:bg-black/5 dark:hover:bg-white/10"
+                className="rounded-md px-2 py-1 font-medium hover:bg-black/5 dark:hover:bg-white/10"
               >
                 Cancel
               </button>
@@ -154,7 +158,7 @@ export const CasesTab: React.FC<CasesTabProps> = ({
                   setConfirmDelete(false);
                   void onDeleteCase(activeCase.id);
                 }}
-                className="rounded bg-crimson px-2 py-1 font-semibold text-white hover:opacity-90"
+                className="rounded-md bg-[#DC2626] px-2 py-1 font-semibold text-white hover:bg-red-700"
               >
                 Delete
               </button>
@@ -162,31 +166,32 @@ export const CasesTab: React.FC<CasesTabProps> = ({
           </div>
         )}
 
-        <div className="mt-3 grid grid-cols-3 gap-2 border-t border-parchment-line pt-2.5 text-xs dark:border-forest-line">
+        {/* 3-Column Metrics Strip */}
+        <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-wider text-ink-faint dark:text-ink-lightMuted">
-              Paid
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+              PAID
             </div>
-            <div className="mt-0.5 font-bold tabular-nums text-ink dark:text-ink-light">
+            <div className="mt-0.5 text-[13px] font-bold tabular-lining text-[#0F172A] dark:text-[#F8FAFC]">
               {formatINR(activeCase.amountPaid)}
             </div>
           </div>
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-wider text-ink-faint dark:text-ink-lightMuted">
-              Claimed
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+              CLAIMED
             </div>
-            <div className="mt-0.5 font-semibold tabular-nums text-ink-muted dark:text-ink-lightMuted">
+            <div className="mt-0.5 text-[13px] font-semibold tabular-lining text-[#475569] dark:text-[#CBD5E1]">
               {formatINR(activeCase.compensationClaimed)}
             </div>
           </div>
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-wider text-ink-faint dark:text-ink-lightMuted">
-              Proof
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+              PROOF
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab('vault')}
-              className="mt-0.5 font-semibold text-sage hover:underline dark:text-sage-mint"
+              className="mt-0.5 text-[13px] font-semibold tabular-lining text-[#2563EB] hover:text-[#1D4ED8] hover:underline dark:text-[#3B82F6]"
             >
               {evidenceCount} {evidenceCount === 1 ? 'file' : 'files'} →
             </button>
@@ -198,19 +203,19 @@ export const CasesTab: React.FC<CasesTabProps> = ({
         <UnlistedCompanyNotice onOpenLadder={onOpenLadderForUnlisted} />
       )}
 
-      {/* Consumer Forum, Fee, Section 34(2) File From Home & 2-Year Limit */}
-      <section className="rounded-xl bg-white p-3.5 shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
+      {/* Filing Court & Fee (CPA 2019) Card */}
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Landmark className="h-4 w-4 text-sage dark:text-sage-mint" />
-            <h3 className="text-xs font-bold tracking-tight text-ink dark:text-ink-light">
+            <Landmark className="h-4 w-4 text-[#2563EB] dark:text-[#3B82F6]" />
+            <h3 className="text-xs font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
               Filing Court &amp; Fee (CPA 2019)
             </h3>
           </div>
           <button
             type="button"
             onClick={() => setShowPaidTooltip((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-sage hover:bg-sage-tint dark:text-sage-mint dark:hover:bg-sage-darkTint"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB] hover:bg-[#EFF6FF] dark:text-[#3B82F6] dark:hover:bg-[#172554]/60"
           >
             <Info className="h-3 w-3" />
             <span>Why paid?</span>
@@ -218,62 +223,68 @@ export const CasesTab: React.FC<CasesTabProps> = ({
         </div>
 
         {showPaidTooltip && (
-          <div className="mt-2 rounded-lg bg-sage-tint/80 p-2.5 text-[11px] leading-relaxed text-ink dark:bg-sage-darkTint dark:text-ink-light">
+          <div className="mt-2.5 rounded-lg border border-blue-100 bg-[#EFF6FF] p-2.5 text-[11px] leading-relaxed text-[#0F172A] dark:border-blue-900/50 dark:bg-[#172554]/50 dark:text-[#CBD5E1]">
             Under the <strong>Consumer Protection Act, 2019</strong>, your consumer court level and government filing fee depend strictly on the <strong>Amount You Paid</strong>—not on the extra compensation you ask for.
           </div>
         )}
 
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
-          <div className="rounded-lg bg-parchment-subtle/80 p-2.5 dark:bg-forest-subtle">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-ink-faint dark:text-ink-lightMuted">
+        {/* Two Equal Nested Boxes */}
+        <div className="mt-3 grid grid-cols-2 gap-2.5">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 dark:border-[#1E293B] dark:bg-[#0B1120]/60">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
               Where to File
             </div>
-            <div className="mt-0.5 text-xs font-bold leading-snug text-ink dark:text-ink-light">
+            <div className="mt-1 text-xs font-bold leading-snug text-[#0F172A] dark:text-[#F8FAFC]">
               {summary.jurisdiction.shortName}
             </div>
-            <div className="mt-1 text-[10px] text-ink-muted dark:text-ink-lightMuted">
+            <div className="mt-1 text-[10px] leading-snug text-[#64748B] dark:text-[#94A3B8]">
               {summary.jurisdiction.slabDescription}
             </div>
           </div>
 
           <div
-            className={`rounded-lg p-2.5 ${
+            className={`rounded-lg border p-2.5 ${
               summary.filingFee.isFree
-                ? 'bg-sage-tint dark:bg-sage-darkTint'
-                : 'bg-parchment-subtle/80 dark:bg-forest-subtle'
+                ? 'border-emerald-200/80 bg-[#ECFDF5] dark:border-emerald-900/60 dark:bg-emerald-950/30'
+                : 'border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#1E293B] dark:bg-[#0B1120]/60'
             }`}
           >
-            <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-faint dark:text-ink-lightMuted">
+            <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
               <ReceiptIndianRupee className="h-3 w-3" />
               <span>Govt Fee</span>
             </div>
             <div
-              className={`mt-0.5 text-sm font-extrabold tabular-nums ${
+              className={`mt-1 text-sm font-bold tabular-lining ${
                 summary.filingFee.isFree
-                  ? 'text-sage dark:text-sage-mint'
-                  : 'text-ink dark:text-ink-light'
+                  ? 'text-[#059669] dark:text-emerald-400'
+                  : 'text-[#0F172A] dark:text-[#F8FAFC]'
               }`}
             >
               {summary.filingFee.displayLabel}
             </div>
-            <div className="mt-0.5 text-[10px] text-ink-muted dark:text-ink-lightMuted">
+            <div className="mt-0.5 text-[10px] leading-snug text-[#475569] dark:text-[#94A3B8]">
               {summary.filingFee.slabNote}
             </div>
           </div>
         </div>
 
         {/* Section 34(2) File From Home Callout */}
-        <div className="mt-2 flex items-start gap-2 rounded-lg bg-sage-tint/60 px-2.5 py-2 text-[11px] leading-snug text-ink dark:bg-sage-darkTint/80 dark:text-ink-light">
-          <Home className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage dark:text-sage-mint" />
+        <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 text-[11px] leading-snug text-[#475569] dark:border-[#1E293B] dark:bg-[#0B1120]/60 dark:text-[#CBD5E1]">
+          <Home className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB] dark:text-[#3B82F6]" />
           <span>
-            <strong className="text-sage dark:text-sage-mint">File From Home (Sec 34(2)):</strong>{' '}
+            <strong className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+              File From Home (Sec 34(2)):
+            </strong>{' '}
             You can file at the District Commission in{' '}
-            <strong>{userCity || 'your city'}</strong> — you don&apos;t need to travel to the company&apos;s headquarters.
+            <strong className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+              {userCity || 'your city'}
+            </strong>{' '}
+            — you don&apos;t need to travel to the company&apos;s headquarters.
             {!userCity && (
               <button
                 type="button"
                 onClick={onEditCase}
-                className="ml-1 font-semibold text-sage underline dark:text-sage-mint"
+                className="ml-1 font-semibold text-[#2563EB] hover:underline dark:text-[#3B82F6]"
               >
                 Add city
               </button>
@@ -281,46 +292,55 @@ export const CasesTab: React.FC<CasesTabProps> = ({
           </span>
         </div>
 
-        {/* Section 69 2-Year Filing Deadline */}
+        {/* Section 69 2-Year Filing Limit */}
         <div
-          className={`mt-2 flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs ${
+          className={`mt-2 flex items-start gap-2 rounded-lg border px-2.5 py-2 text-xs ${
             summary.limitation.status === 'expired'
-              ? 'border border-crimson-border bg-crimson-soft text-crimson dark:border-crimson-darkBorder dark:bg-crimson-darkSoft dark:text-crimson-darkText'
+              ? 'border-red-200 bg-[#FEF2F2] text-[#DC2626] dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300'
               : summary.limitation.status === 'urgent'
-                ? 'border border-amberAlert-border bg-amberAlert-soft text-amberAlert dark:border-amberAlert-darkBorder dark:bg-amberAlert-darkSoft dark:text-amberAlert-darkText'
-                : 'bg-parchment-subtle/70 text-ink-muted dark:bg-forest-subtle/80 dark:text-ink-lightMuted'
+                ? 'border-amber-200 bg-[#FFFBEB] text-[#D97706] dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300'
+                : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#1E293B] dark:bg-[#0B1120]/60 dark:text-[#CBD5E1]'
           }`}
         >
-          <CalendarClock className="mt-0.5 h-4 w-4 shrink-0" />
+          <CalendarClock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#64748B] dark:text-[#94A3B8]" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-ink dark:text-ink-light">
+              <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                 2-Year Filing Limit
               </span>
-              <span className="text-[11px] font-bold tabular-nums">
+              <span
+                className={`text-[11px] font-bold tabular-lining ${
+                  summary.limitation.status === 'ok'
+                    ? 'text-[#059669] dark:text-emerald-400'
+                    : ''
+                }`}
+              >
                 {summary.limitation.headline}
               </span>
             </div>
-            <p className="mt-0.5 text-[10px] leading-snug">{summary.limitation.detail}</p>
+            <p className="mt-0.5 text-[10px] leading-snug text-[#64748B] dark:text-[#94A3B8]">
+              {summary.limitation.detail}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Escalation Stage & SLA Tracker */}
-      <section className="rounded-xl bg-white p-3.5 shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
+      {/* Escalation Stage & Wait Tracker */}
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <Clock className="h-4 w-4 text-sage dark:text-sage-mint" />
-            <h3 className="text-xs font-bold tracking-tight text-ink dark:text-ink-light">
+            <Clock className="h-4 w-4 text-[#2563EB] dark:text-[#3B82F6]" />
+            <h3 className="text-xs font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
               Escalation Stage &amp; Wait Tracker
             </h3>
           </div>
-          <span className="rounded bg-parchment-subtle px-1.5 py-0.5 text-[10px] font-semibold text-ink-muted dark:bg-forest-subtle dark:text-ink-lightMuted">
+          <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono text-[10px] font-medium text-[#475569] dark:bg-[#1E293B] dark:text-[#94A3B8]">
             {summary.sla.thresholdLabel}
           </span>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-4 gap-1">
+        {/* Segmented Control inside #F1F5F9 Track */}
+        <div className="mt-3 grid grid-cols-4 gap-1 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-0.5 dark:border-[#1E293B] dark:bg-[#0B1120]">
           {([1, 2, 3, 4] as EscalationLevel[]).map((lvl) => {
             const active = activeCase.currentLevel === lvl;
             return (
@@ -328,10 +348,10 @@ export const CasesTab: React.FC<CasesTabProps> = ({
                 key={lvl}
                 type="button"
                 onClick={() => void handleStageChange(lvl)}
-                className={`rounded-md px-1.5 py-1.5 text-center text-[10px] font-semibold transition ${
+                className={`rounded-md px-1.5 py-1.5 text-center text-[11px] font-semibold transition ${
                   active
-                    ? 'bg-sage text-white shadow-sm dark:bg-sage-mid'
-                    : 'bg-parchment-subtle text-ink-muted hover:bg-parchment-line dark:bg-forest-subtle dark:text-ink-lightMuted dark:hover:bg-forest-line'
+                    ? 'bg-[#2563EB] text-white shadow-card dark:bg-[#3B82F6]'
+                    : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
                 }`}
               >
                 Lvl {lvl}
@@ -340,41 +360,41 @@ export const CasesTab: React.FC<CasesTabProps> = ({
           })}
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-ink-muted dark:text-ink-lightMuted">
-          <span className="truncate font-medium text-ink dark:text-ink-light">
+        <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+          <span className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             {ESCALATION_LEVEL_LABELS[activeCase.currentLevel]}
           </span>
           <button
             type="button"
             onClick={() => void handleMarkContactedToday()}
-            className="shrink-0 text-[10px] font-semibold text-sage hover:underline dark:text-sage-mint"
+            className="shrink-0 text-[10px] font-semibold text-[#2563EB] hover:underline dark:text-[#3B82F6]"
           >
             Mark contacted today
           </button>
         </div>
 
         <div
-          className={`mt-2 rounded-lg p-2.5 text-xs ${
+          className={`mt-2.5 rounded-lg border p-2.5 text-xs ${
             summary.sla.status === 'overdue'
-              ? 'border border-amberAlert-border bg-amberAlert-soft text-amberAlert dark:border-amberAlert-darkBorder dark:bg-amberAlert-darkSoft dark:text-amberAlert-darkText'
+              ? 'border-amber-200 bg-[#FFFBEB] text-[#D97706] dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300'
               : summary.sla.status === 'ok' || summary.sla.status === 'govt'
-                ? 'bg-sage-tint/70 text-ink dark:bg-sage-darkTint dark:text-ink-light'
-                : 'bg-parchment-subtle/80 text-ink-muted dark:bg-forest-subtle dark:text-ink-lightMuted'
+                ? 'border-emerald-200/80 bg-[#ECFDF5] text-[#059669] dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300'
+                : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#1E293B] dark:bg-[#0B1120]/60 dark:text-[#94A3B8]'
           }`}
         >
           <div className="flex items-start gap-2">
             {summary.sla.status === 'overdue' ? (
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             ) : (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage dark:text-sage-mint" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             )}
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-bold">{summary.sla.headline}</div>
-              <p className="mt-0.5 text-[10px] leading-snug opacity-90">
+              <div className="text-[11px] font-bold tabular-lining">{summary.sla.headline}</div>
+              <p className="mt-0.5 text-[10px] leading-snug text-[#475569] dark:text-[#CBD5E1]">
                 {summary.sla.recommendedAction}
               </p>
               {activeCase.lastEscalationDate && (
-                <p className="mt-1 text-[10px] opacity-75">
+                <p className="mt-1 text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                   Last contacted: {formatISTDateOnly(activeCase.lastEscalationDate)}
                 </p>
               )}
@@ -387,7 +407,7 @@ export const CasesTab: React.FC<CasesTabProps> = ({
               onClick={() =>
                 onNavigateTab(activeCase.currentLevel >= 3 ? 'export' : 'ladder')
               }
-              className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-md bg-amberAlert px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:opacity-95"
+              className="mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#D97706] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-amber-700"
             >
               <span>
                 {activeCase.currentLevel >= 3
@@ -401,26 +421,26 @@ export const CasesTab: React.FC<CasesTabProps> = ({
       </section>
 
       {/* Local Backup & Restore (.json) */}
-      <section className="rounded-xl bg-white p-3.5 shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-xs font-bold tracking-tight text-ink dark:text-ink-light">
+            <h3 className="text-xs font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
               Local Backup &amp; Restore
             </h3>
-            <p className="text-[10px] text-ink-muted dark:text-ink-lightMuted">
+            <p className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
               Export or restore your case + screenshots as a .json file
             </p>
           </div>
-          <span className="text-[10px] font-semibold text-ink-faint dark:text-ink-lightMuted">
+          <span className="rounded-md bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-lining text-[#475569] dark:bg-[#1E293B] dark:text-[#94A3B8]">
             {casesCount} {casesCount === 1 ? 'case' : 'cases'}
           </span>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => void onExportJson(activeCase.id)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-parchment-subtle px-2.5 py-2 text-[11px] font-semibold text-ink transition hover:bg-parchment-line dark:bg-forest-subtle dark:text-ink-light dark:hover:bg-forest-line"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-2 text-[11px] font-semibold text-[#334155] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#CBD5E1] dark:hover:bg-[#1E293B]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export .json</span>
@@ -429,7 +449,7 @@ export const CasesTab: React.FC<CasesTabProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-parchment-subtle px-2.5 py-2 text-[11px] font-semibold text-ink transition hover:bg-parchment-line dark:bg-forest-subtle dark:text-ink-light dark:hover:bg-forest-line"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-2 text-[11px] font-semibold text-[#334155] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#CBD5E1] dark:hover:bg-[#1E293B]"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Import .json</span>
@@ -446,7 +466,7 @@ export const CasesTab: React.FC<CasesTabProps> = ({
         <button
           type="button"
           onClick={() => void onLoadSampleCase()}
-          className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-parchment-strong px-2.5 py-1.5 text-[11px] font-medium text-ink-muted transition hover:border-sage hover:text-sage dark:border-forest-strong dark:text-ink-lightMuted dark:hover:border-sage-mint dark:hover:text-sage-mint"
+          className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-[11px] font-medium text-[#475569] transition hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] dark:border-[#334155] dark:bg-[#0B1120]/50 dark:text-[#94A3B8] dark:hover:border-[#3B82F6] dark:hover:text-[#3B82F6]"
         >
           <Sparkles className="h-3.5 w-3.5" />
           <span>Load a Sample Demo Case</span>

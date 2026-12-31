@@ -329,7 +329,6 @@ export default function App() {
       return;
     }
 
-    // No case yet: create a starter case pre-filled with the NCH partner's legal entity name
     const now = new Date().toISOString();
     const today = now.slice(0, 10);
     const created: DisputeCase = {
@@ -411,7 +410,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-parchment text-ink dark:bg-forest-bg dark:text-ink-light">
+    <div className="flex h-screen flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F8FAFC]">
       <Header
         cases={cases}
         activeCaseId={activeCaseId}
@@ -431,10 +430,10 @@ export default function App() {
 
       {statusMsg && (
         <div
-          className={`mx-2.5 mt-2 flex items-start justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs ${
+          className={`mx-3 mt-2.5 flex items-start justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${
             statusMsg.type === 'error'
-              ? 'border-crimson-border bg-crimson-soft text-crimson dark:border-crimson-darkBorder dark:bg-crimson-darkSoft dark:text-crimson-darkText'
-              : 'border-sage/20 bg-sage-tint text-ink dark:border-sage-mint/25 dark:bg-sage-darkTint dark:text-ink-light'
+              ? 'border-red-200 bg-[#FEF2F2] text-[#DC2626] dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300'
+              : 'border-blue-200 bg-[#EFF6FF] text-[#1D4ED8] dark:border-blue-900/50 dark:bg-[#172554]/60 dark:text-blue-200'
           }`}
         >
           <span className="leading-snug">{statusMsg.text}</span>
@@ -448,10 +447,10 @@ export default function App() {
         </div>
       )}
 
-      <main className="flex-1 overflow-y-auto px-2.5 py-2.5">
+      <main className="flex-1 overflow-y-auto px-3 py-3">
         {loading ? (
-          <div className="flex h-48 items-center justify-center gap-2 text-xs text-ink-muted dark:text-ink-lightMuted">
-            <Loader2 className="h-4 w-4 animate-spin text-sage dark:text-sage-mint" />
+          <div className="flex h-48 items-center justify-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
+            <Loader2 className="h-4 w-4 animate-spin text-[#2563EB] dark:text-[#3B82F6]" />
             <span>Opening local vault...</span>
           </div>
         ) : activeTab === 'ladder' ? (
@@ -468,21 +467,21 @@ export default function App() {
             onSaveCustomCompany={handleSaveCustomCompany}
           />
         ) : !activeCase ? (
-          <div className="rounded-xl bg-white p-5 text-center shadow-[0_1px_2px_rgba(26,33,30,0.06)] dark:bg-forest-card dark:shadow-none">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-sage-tint text-sage dark:bg-sage-darkTint dark:text-sage-mint">
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 text-center shadow-card dark:border-[#1E293B] dark:bg-[#111827] dark:shadow-none">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172554] dark:text-[#60A5FA]">
               <ShieldCheck className="h-6 w-6" />
             </div>
-            <h2 className="text-sm font-bold tracking-tight text-ink dark:text-ink-light">
+            <h2 className="text-sm font-bold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
               Build your consumer dispute proof locally
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted dark:text-ink-lightMuted">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
               Capture webpage screenshots, attach invoices &amp; call recordings, look up Grievance &amp; Nodal officers across 2,370+ Indian companies, and export an e-Jagriti PDF — 100% on your device.
             </p>
             <div className="mt-4 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => void handleLoadSampleCase()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-sage px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-sage-hover dark:bg-sage-mid dark:hover:bg-sage"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white shadow-card transition hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Load Sample Case (Try Instantly)</span>
@@ -490,7 +489,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setModalMode('create')}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-parchment-subtle px-3.5 py-2 text-xs font-semibold text-ink transition hover:bg-parchment-line dark:bg-forest-subtle dark:text-ink-light dark:hover:bg-forest-line"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] transition hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:bg-[#0B1120] dark:text-[#CBD5E1] dark:hover:bg-[#1E293B]"
               >
                 <PlusCircle className="h-4 w-4" />
                 <span>Create New Case</span>
@@ -498,7 +497,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => emptyImportRef.current?.click()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-ink-muted transition hover:text-sage dark:text-ink-lightMuted dark:hover:text-sage-mint"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[#64748B] transition hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#3B82F6]"
               >
                 <Upload className="h-3.5 w-3.5" />
                 <span>Restore Backup (.json)</span>
@@ -563,9 +562,10 @@ export default function App() {
         )}
       </main>
 
+      {/* Bottom Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="sticky bottom-0 z-20 grid grid-cols-4 border-t border-parchment-line bg-white dark:border-forest-line dark:bg-forest-card"
+        className="sticky bottom-0 z-20 grid grid-cols-4 border-t border-[#E2E8F0] bg-white dark:border-[#1E293B] dark:bg-[#111827]"
       >
         {NAV_TABS.map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id;
@@ -576,17 +576,17 @@ export default function App() {
               onClick={() => setActiveTab(id)}
               className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition ${
                 isActive
-                  ? 'text-sage dark:text-sage-mint'
-                  : 'text-ink-faint hover:text-ink dark:text-ink-lightMuted dark:hover:text-ink-light'
+                  ? 'text-[#2563EB] dark:text-[#3B82F6]'
+                  : 'text-[#64748B] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
               }`}
             >
               {isActive && (
-                <span className="absolute top-0 h-0.5 w-10 rounded-full bg-sage dark:bg-sage-mint" />
+                <span className="absolute top-0 h-0.5 w-10 rounded-full bg-[#2563EB] dark:bg-[#3B82F6]" />
               )}
               <div className="relative">
                 <Icon className="h-4 w-4" />
                 {id === 'vault' && evidence.length > 0 && (
-                  <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-sage px-1 text-[9px] font-bold text-white dark:bg-sage-mid">
+                  <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#2563EB] px-1 text-[9px] font-bold tabular-lining text-white dark:bg-[#3B82F6]">
                     {evidence.length}
                   </span>
                 )}

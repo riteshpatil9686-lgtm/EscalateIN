@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --border-hairline: #E2E8F0;
+  --accent-primary: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-tint: #EFF6FF;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+}
+
+.dark {
+  --bg-canvas: #0B1120;
+  --bg-surface: #111827;
+  --bg-muted: #1E293B;
+  --border-hairline: #1E293B;
+  --accent-primary: #3B82F6;
+  --accent-hover: #2563EB;
+  --accent-tint: rgba(59, 130, 246, 0.14);
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+}
+
 @layer base {
   html,
   body,
@@ -12,19 +38,21 @@
   }
 
   body {
-    background-color: #F7F8F5;
-    color: #1A211E;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
+}
 
-  .dark body {
-    background-color: #101513;
-    color: #EFF3F0;
+@layer utilities {
+  .tabular-lining {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" on, "lnum" on;
   }
 }
 
-/* Crisp understated scrollbars for 400px Side Panel */
+/* Crisp technical scrollbars for 400px Side Panel */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -35,18 +63,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(118, 133, 125, 0.35);
+  background: rgba(100, 116, 139, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(82, 96, 89, 0.55);
+  background: rgba(71, 85, 105, 0.5);
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(95, 179, 144, 0.25);
+  background: rgba(148, 163, 184, 0.22);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(95, 179, 144, 0.45);
+  background: rgba(148, 163, 184, 0.4);
 }
